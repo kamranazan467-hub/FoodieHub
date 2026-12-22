@@ -1,7 +1,5 @@
-/* /* 
-/* ==============================
-   FOODIEHUB - MAIN STYLES
-============================== */
+
+/* FOODIEHUB - MAIN STYLES */
 
 :root {
   --primary: #ff6b35;
@@ -270,24 +268,21 @@
 .hero-floating-card {
   position: absolute;
   bottom: 25px;
-  left: 20px;
+  left: -25px;
   background: white;
-  padding: 15px 20px;
+  padding: 17px 22px;
   border-radius: 12px;
   box-shadow: var(--shadow);
-  z-index: 2;
 }
 
 .hero-floating-card span {
   color: var(--primary);
-  font-size: 17px;
   font-weight: 800;
 }
 
 .hero-floating-card p {
   font-size: 12px;
   margin-top: 5px;
-  color: var(--dark);
 }
 
 .hero-food-name {
@@ -364,26 +359,6 @@
   .hero-food-name {
     font-size: 19px;
   }
-}
-
-.hero-floating-card {
-  position: absolute;
-  bottom: 25px;
-  left: -25px;
-  background: white;
-  padding: 17px 22px;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-}
-
-.hero-floating-card span {
-  color: var(--primary);
-  font-weight: 800;
-}
-
-.hero-floating-card p {
-  font-size: 12px;
-  margin-top: 5px;
 }
 
 /* COMMON SECTION HEADING */
@@ -1119,6 +1094,7 @@
 
 @media (max-width: 650px) {
   .nav-container {
+    position: relative;
     min-height: 70px;
     padding: 0 15px;
   }
@@ -1127,12 +1103,45 @@
     font-size: 21px;
   }
 
+  /* UPDATED MOBILE NAVIGATION MENU */
+
   .nav-links {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 20px 18px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    z-index: 101;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 14px 5px;
+    font-size: 14px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .nav-links a:last-child {
+    border-bottom: none;
   }
 
   .mobile-menu {
-    display: block;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    width: 42px;
+    height: 42px;
+    color: var(--dark);
+    z-index: 102;
   }
 
   .hero {
@@ -1215,4 +1224,4 @@
     width: 100%;
     justify-content: center;
   }
-}  
+}
